@@ -1,0 +1,137 @@
+html
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cilt Tipine Göre Ürün Önerisi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Cilt Tipine Göre Kozmetik Önerileri</h1>
+        <p>Cilt tipinizi seçin ve size uygun ürünleri görün.</p>
+    </header>
+
+    <main>
+        <section id="cilt-secimi">
+            <h2>Cilt Tipinizi Seçin:</h2>
+            <button onclick="showProducts('yagli')">Yağlı</button>
+            <button onclick="showProducts('kuru')">Kuru</button>
+            <button onclick="showProducts('karma')">Karma</button>
+            <button onclick="showProducts('hassas')">Hassas</button>
+        </section>
+
+        <section id="urunler">
+            <h2>Önerilen Ürünler:</h2>
+            <div id="urun-listesi">
+                <p>Önce cilt tipinizi seçin.</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html
+
+style.css
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fff8f0;
+    color: #333;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background-color: #ffc6c6;
+    padding: 30px 20px;
+}
+
+button {
+    background-color: #ff8c8c;
+    border: none;
+    padding: 10px 20px;
+    margin: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    color: white;
+}
+
+button:hover {
+    background-color: #ff5c5c;
+}
+
+#urun-listesi {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.urun-karti {
+    border: 1px solid #ffcccc;
+    border-radius: 10px;
+    padding: 15px;
+    width: 200px;
+    background-color: #fff0f0;
+}
+
+.urun-karti img {
+    width: 100%;
+    border-radius: 5px;
+}
+
+scrip.js
+
+document.getElementById("skinTypeForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+    
+    const skinType = document.getElementById("skinType").value;
+    let productRecommendation = "";
+
+    // Cilt tipine göre ürün önerileri
+    if (skinType === "normal") {
+        productRecommendation = "Normal ciltler için hafif nemlendiriciler ve yatıştırıcı ürünler önerilir. Örneğin: Hafif nemlendirici kremler ve tonikler.";
+    } else if (skinType === "dry") {
+        productRecommendation = "Kuruyan ciltler için yoğun nemlendiriciler ve hyaluronik asit içeren ürünler önerilir.";
+    } else if (skinType === "oily") {
+        productRecommendation = "Yağlı ciltler için matlaştırıcı ve dengeleyici ürünler önerilir. Örneğin: Jel formda temizleyiciler ve matlaştırıcı tonikler.";
+    } else if (skinType === "combination") {
+        productRecommendation = "Karma ciltler için dengeleyici ve nemlendirici ürünler önerilir. Örneğin: Hafif nemlendiriciler ve nazik peelingler.";
+    }
+
+    // Ürün önerisini ekranda göster
+    document.getElementById("product").innerText = productRecommendation;
+    document.getElementById("productRecommendation").classList.remove("hidden");
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
